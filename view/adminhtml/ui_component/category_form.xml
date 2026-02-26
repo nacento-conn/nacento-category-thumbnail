@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <fieldset name="content">
+        <field name="thumbnail_image" sortOrder="24" formElement="imageUploader">
+            <settings>
+                <dataType>string</dataType>
+                <label translate="true">Thumbnail Image</label>
+                <visible>true</visible>
+                <required>false</required>
+                <notice translate="true">
+                    Recommended small image for category thumbnail.
+                </notice>
+                <dataScope>thumbnail_image</dataScope>
+            </settings>
+            <formElements>
+                <imageUploader>
+                    <settings>
+                        <uploaderConfig>
+                            <param name="url" xsi:type="url" path="catalog/category_image/upload"/>
+                        </uploaderConfig>
+                        <allowedExtensions>jpg jpeg gif png svg</allowedExtensions>
+                    </settings>
+                </imageUploader>
+            </formElements>
+        </field>
+    </fieldset>
+</form>

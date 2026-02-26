@@ -1,0 +1,28 @@
+{
+  "name": "nacento/module-category-thumbnail",
+  "description": "Magento 2 module that adds a category thumbnail image attribute and GraphQL thumbnail URL field.",
+  "type": "magento2-module",
+  "license": "Apache-2.0",
+  "require": {
+    "php": "^8.1 || ^8.2 || ^8.3",
+    "magento/framework": "*",
+    "magento/module-catalog": "*",
+    "magento/module-catalog-graph-ql": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.5"
+  },
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Nacento\\CategoryThumbnail\\": ""
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Nacento\\CategoryThumbnail\\Test\\": "Test/"
+    }
+  }
+}

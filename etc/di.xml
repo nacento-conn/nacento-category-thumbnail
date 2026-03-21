@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<type name="Magento\Catalog\Model\Category\DataProvider">
+		<plugin
+			name="nacento_category_thumbnail_admin_preview"
+			type="Nacento\CategoryThumbnail\Plugin\Adminhtml\CategoryThumbnailPreviewPlugin"
+			sortOrder="10"
+		/>
+	</type>
+</config>

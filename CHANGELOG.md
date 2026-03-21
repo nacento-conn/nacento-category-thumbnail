@@ -15,6 +15,7 @@ and this project follows Semantic Versioning where practical.
 - Project documentation in `README.md`
 - Contributor guidelines in `CONTRIBUTING.md`
 - `LICENSE` (Apache-2.0) and `NOTICE` files for attribution-friendly distribution
+- Admin plugin that restores `thumbnail_image` preview rendering in the category form for legacy relative paths
 
 ### Changed
 

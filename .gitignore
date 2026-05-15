@@ -1,20 +1,2 @@
-# Local notes / scratch files
 manual.md
-
-# Composer / dependencies
-vendor/
-composer.lock
-
-# PHPUnit
-.phpunit.result.cache
-
-# IDE / editor
-.idea/
-.vscode/
-*.swp
-*.swo
-*~
-
-# OS files
-.DS_Store
-Thumbs.db
+.gitignore

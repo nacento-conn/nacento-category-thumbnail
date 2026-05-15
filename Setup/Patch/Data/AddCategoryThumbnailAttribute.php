@@ -3,18 +3,15 @@ declare(strict_types=1);
 
 namespace Nacento\CategoryThumbnail\Setup\Patch\Data;
 
-use Magento\Catalog\Model\Category;
-use Magento\Catalog\Model\Category\Attribute\Backend\Image as CategoryImageBackend;
 use Magento\Eav\Setup\EavSetupFactory;
 use Magento\Eav\Model\Entity\Attribute\ScopedAttributeInterface;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
+use Magento\Catalog\Model\Category;
+use Magento\Catalog\Model\ResourceModel\Eav\Attribute as CatalogEavAttribute;
 
 class AddCategoryThumbnailAttribute implements DataPatchInterface
 {
-    private const ATTRIBUTE_CODE = 'thumbnail_image';
-    private const ATTRIBUTE_LABEL = 'Thumbnail Image';
-
     private ModuleDataSetupInterface $moduleDataSetup;
     private EavSetupFactory $eavSetupFactory;
 
@@ -37,13 +34,26 @@ class AddCategoryThumbnailAttribute implements DataPatchInterface
 
         $entityTypeId = $eavSetup->getEntityTypeId(Category::ENTITY);
 
-        // Idempotent patch: skip creation when the attribute already exists.
-        $attribute = $eavSetup->getAttribute($entityTypeId, self::ATTRIBUTE_CODE);
+        // Si ja existeix, no fem res
+        $attribute = $eavSetup->getAttribute($entityTypeId, 'thumbnail_image');
         if (!$attribute) {
             $eavSetup->addAttribute(
                 Category::ENTITY,
-                self::ATTRIBUTE_CODE,
-                $this->getAttributeConfig()
+                'thumbnail_image',
+                [
+                    'type' => 'varchar',
+                    'label' => 'Thumbnail Image',
+                    'input' => 'image',
+                    'backend' => \Magento\Catalog\Model\Category\Attribute\Backend\Image::class,
+                    'required' => false,
+                    'sort_order' => 35,
+                    'global' => ScopedAttributeInterface::SCOPE_STORE,
+                    'group' => 'Content',
+                    'visible' => true,
+                    'user_defined' => true,
+                    'visible_on_front' => false,
+                    'is_html_allowed_on_front' => false,
+                ]
             );
         }
 
@@ -58,26 +68,5 @@ class AddCategoryThumbnailAttribute implements DataPatchInterface
     public function getAliases(): array
     {
         return [];
-    }
-
-    /**
-     * @return array<string, int|string|bool>
-     */
-    private function getAttributeConfig(): array
-    {
-        return [
-            'type' => 'varchar',
-            'label' => self::ATTRIBUTE_LABEL,
-            'input' => 'image',
-            'backend' => CategoryImageBackend::class,
-            'required' => false,
-            'sort_order' => 35,
-            'global' => ScopedAttributeInterface::SCOPE_STORE,
-            'group' => 'Content',
-            'visible' => true,
-            'user_defined' => true,
-            'visible_on_front' => false,
-            'is_html_allowed_on_front' => false,
-        ];
     }
 }
